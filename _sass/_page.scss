@@ -105,6 +105,55 @@
     margin-top: -1.5em;
     padding-left: 1.25rem;
   }
+
+  /* content images (blog posts) */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  iframe {
+    max-width: 100%;
+  }
+
+  /* figures with captions */
+  .page__figure {
+    margin: 2em auto;
+    text-align: center;
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      margin-top: 0.5em;
+      font-family: $sans-serif-narrow;
+      font-size: $type-size-6;
+      color: $gray;
+      text-align: center;
+
+      a {
+        color: inherit;
+      }
+    }
+  }
+
+  /* references / footnote lists at the end of posts */
+  .page__references {
+    margin-top: 3em;
+    padding-top: 1em;
+    border-top: 1px solid $border-color;
+    font-size: $type-size-6;
+
+    ol {
+      padding-left: 1.5em;
+    }
+
+    li {
+      margin-bottom: 0.35em;
+    }
+  }
 }
 
 .page__hero {

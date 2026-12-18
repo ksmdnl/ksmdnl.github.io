@@ -1,0 +1,7 @@
+{% include base_path %}
+<figure class="page__figure">
+  <img src="{{ base_path }}{{ include.src }}" alt="{{ include.alt }}">
+  {% if include.caption %}
+    <figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' }}</figcaption>
+  {% endif %}
+</figure>

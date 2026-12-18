@@ -24,7 +24,7 @@ For example in invoice data we most likely will see headers and footers, tables,
 
 Before an entity can be extracted, the system must first understand the document itself.
 
-OCR Becomes Part of the Pipeline
+## OCR Becomes Part of the Pipeline
 
 Documents frequently arrive as PDFs, scans, images, emails, or photographs. Ingesting PDFs can be trivial if the documents contain the metadata–Just run a PDF reader and if necessary reconstruct the pages–for instance digital document. Other source of documents such as scans, photographs and etc., that contain no metadata necessitates an Optical Character Recognition (OCR) to convert visual content into machine-readable text.[2]
 
@@ -84,8 +84,7 @@ Response
 "This document" means the textual OCR predictions. Even better, we can construct the original layout or page by sorting the bounding boxes from top left to the bottom right, in order to preserve the original context. The model no longer needs a dedicated NER architecture trained specifically for that document type. Even better when you add a short description to the some attributes. Instead, the extraction behavior is described through prompts and schemas.
 This is often called in-context learning from the mechanistic interpretability in machine learning. Basically, given enough constraint (contexts) an LLM can perform new "task" [3, 4, 5, 6]. This dramatically reduces onboarding effort for new domains. Also, LLMs can reason over larger contexts and use surrounding information to resolve ambiguities that are difficult for conventional sequence-labeling models [4]. Instead of maintaining separate models for every domain, organizations can use a single extraction platform that adapts through prompts, schemas, and business rules, which significantly reduces annotation costs, model maintenance and deployment complexity and time-to-market for new domains. The most important shift enabled by generative approach is moving from a model-centric workflow to a schema-centric workflow.
 
-![alt text](https://ksmdnl.github.io/images/mmir.png "Framework")
-*Multimodal information extraction*
+{% include figure.html src="/images/mmir.png" alt="Multimodal information extraction pipeline combining OCR text with layout understanding" caption="Multimodal information extraction" %}
 
 Before:
 
@@ -95,8 +94,7 @@ After:
 
 Generative approach: New domain → Define schema → Configure prompt → Validate output → Deploy
 
-![alt text](https://ksmdnl.github.io/images/ocrner.png "Framework")
-*End to End generative extraction*
+{% include figure.html src="/images/ocrner.png" alt="End-to-end generative extraction: document image through OCR to LLM with schema producing structured entities" caption="End-to-end generative extraction" %}
 
 This does not eliminate the need for validation and quality assurance. Enterprise-grade systems still require governance, confidence estimation, business-rule validation, and human review where necessary. In some use cases, we also care about explainibility. For example, how do we know if the Company Name: Musterfirma GmbH is actually in the document? LLMs or big LLMs are usually pre-trained on web or large-scale dataset and it is possible that it generates what it had seen on the training set, which constitues an explanation about the prediction and which we actually want to avoid. One way to validate this is to match the OCRs output agains the generated entities, via string or semantic matching or the combination of both. That way we can now more sure whether LLM does NER, i.e., given a sarch space find the entities, or does a pure generation which can lead to hallucination. Here we have a multimodal workflow, vision from OCR and language from LLM. Instead of LLM, we can also use a vision-language model (VLM) so that we can add visual context, but it makes inference a lot slower and for the use case or business logic perhaps not a great trade-off.
 
@@ -104,16 +102,13 @@ A slightly more powerful method would be to use a zero-shot NER module such as G
 
 Document-based NER is much more than identifying names and numbers in text. Real-world solutions must address OCR quality, document layouts, validation requirements, and multi-step processing workflows. Traditional machine-learning approaches often deliver strong performance within a specific domain but struggle to scale across many domains because each new use case requires additional labeling, training, and maintenance. Generative approach offers a compelling alternative. By leveraging the semantic understanding and instruction-following capabilities of large language models, organizations can define new extraction tasks through schemas and prompts rather than building dedicated models for every domain. As document processing systems continue to evolve, generative NER has the potential to transform entity extraction from a model-training problem into a configurable information extraction platform, enabling faster onboarding, lower maintenance costs, and greater scalability across diverse business domains.
 
-Sources:
+<div class="page__references" markdown="1">
+#### References
 
-[1] NIST Message Understanding Conference (MUC-7) Named Entity Definition: https://www-nlpir.nist.gov/related_projects/muc/proceedings/ne_task.html
-
-[2] NIST OCR Research and Document Processing Overview: https://www.nist.gov/itl/iad/image-group/programsprojects/legacy-projects/optical-character-recognition-ocr
-
-[3] Zhan et al., Assessment of Generative Named Entity Recognition in the Era of Large Language Models, ACL Findings EMNLP 2026: https://aclanthology.org/2026.findings-emnlp.1706/
-
-[4] Improving Few-Shot Named Entity Recognition for Large Language Models Using Structured Dynamic Prompting with Retrieval-Augmented Generation, npj Artificial Intelligence: https://www.nature.com/articles/s44387-025-00062-2
-
-[5] Dong, Qingxiu et al. “A Survey on In-context Learning.” Conference on Empirical Methods in Natural Language Processing (2022).
-
-[6] In-context Learning and Induction Heads https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html
+1. NIST Message Understanding Conference (MUC-7) Named Entity Definition: [Link](https://www-nlpir.nist.gov/related_projects/muc/proceedings/ne_task.html)
+2. NIST OCR Research and Document Processing Overview: [Link](https://www.nist.gov/itl/iad/image-group/programsprojects/legacy-projects/optical-character-recognition-ocr)
+3. Zhan et al., Assessment of Generative Named Entity Recognition in the Era of Large Language Models, ACL Findings EMNLP 2026: [Link](https://aclanthology.org/2026.findings-emnlp.1706/)
+4. Improving Few-Shot Named Entity Recognition for Large Language Models Using Structured Dynamic Prompting with Retrieval-Augmented Generation, npj Artificial Intelligence: [Link](https://www.nature.com/articles/s44387-025-00062-2)
+5. Dong, Qingxiu et al. “A Survey on In-context Learning.” EMNLP 2022.
+6. In-context Learning and Induction Heads: [Link](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html)
+</div>
