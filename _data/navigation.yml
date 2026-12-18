@@ -3,5 +3,8 @@ main:
   - title: "Publications"
     url: /#selected-publications
 
+  - title: "Blog"
+    url: /year-archive/
+
   - title: "CV"
     url: /files/cv_kusuma.pdf
