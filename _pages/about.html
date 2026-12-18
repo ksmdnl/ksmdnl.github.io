@@ -9,17 +9,9 @@ redirect_from:
 ---
 
 <style>
-  .special-link,
-  .special-link:visited,
-  .special-link:hover,
-  .special-link:active {
-    color: inherit;
-    text-decoration: none !important;
-  }
-
-  .teaser {
-    padding-bottom: 50px;
+  .paper-teaser {
     width: 200px;
+    margin-bottom: 50px;
   }
 
   .collapsible-content {
@@ -32,212 +24,161 @@ redirect_from:
 
   .p-bibtex {
     font-size: 12px;
-    margin-bottom: 0px;
-    max-width: auto;
+    margin-bottom: 0;
     text-align: left;
+    white-space: pre-wrap;
   }
 
   .paper-entry {
-    display: inline-block;
-    max-width: 100%;
+    overflow: hidden;
+    margin-bottom: 1.5em;
   }
 </style>
 
 <p>
-  Currently, I'm working as a Machine Learning Engineer. During my study I specialised in the intersection of information theory, computer vision and computational linguistic, graph learning and multimodal machine learning.
-  I graduated from RWTH Aachen and TU Braunschweig, where I contributed to three publications as a co-author in computer vision and performance estimation, graph learning and vision-language modeling.
-  <br>
-  <h2>Current work</h2>
-  In my current role, I focus on developing multi-modal machine learning systems for document understanding and ingestion, information extraction and retrieval, shipping them, as well as making them work reliably in production.
-  This broadly consists of working with the data, building the suitable architecture or learning algorithm suitable for certain use case, training, evaluating and tracking experiments on the data using the best practices from studies, and building the workflow, end-to-end from users back to users.
-  Best practices in MLOps are my bread and butter. Also, in the LLM-integrated products, I look at places to optimise the inference in terms of latency, scalability, etc.
-  <h2>Previous roles</h2>
-  Throughout my studies I had been working in various domains in which machine learning is applied. In the most recent one I studied the potential of Joint-Embedding Predictive Architecture (JEPA) for multimodal learning.
-  JEPA is characterised at best by how a network/model/architecture learns about the data. One of its motivations is to learn the most useful features contained in the data, so that their representations can be used everywhere effectively.
-  And because JEPA operates in a much lower dimension, it is much cheaper to develop, and thus a subject of a scaling study (since we are shown that the scaling law is supposedly real).
-  It is shown in certain modalities or data source that JEPA in fact produces better representations than its counterparts.
-  Given the architecture of JEPA and its learning algorithm, it is implied (at least by the authors) that JEPA should work in any multimodal setup, as long as there is some amount of mutual information contained accross the modalities for the multimodal representations to be meaningful.
-  In a two-modality setup the architecture is quite trivial, the challenge relies in how do we know it learns the multimodal features. In my master thesis I developed a vision-language JEPA that scores better in modality-specific tasks, cross-modality tasks and multimodal tasks.
-  This serves as a basis for our publication on AACL-IJCNLP 2026 where I contributed as a co-author. <br>
-  Before that I was working with Luis Müller at Learning on Graphs Group at RWTH Aachen in the intersection of graph theory (expressivity) and machine learning (generalisation).
-  An expressive Graph Neural Network (GNN) or Graph Transformers means it can differentiate many similar graphs that are different.
-  In other words a model with a higher expressivity can be useful for example in chemistry for predicting molecular properties or generating new molecules depends heavily on identifying and counting specific substructures (like functional groups or rings), or in general
-  useful for anomaly prediction. However, this does not guarantee that the model generalizes on other domains or distribution.
-  Thus, studying its generalization power is also important.
-  In one of the project we studied the expressivity and generalisation of a variant of Transformers called Graph Transformers and applied it on graph data (NeurIPS 2024).
-  We implemented a tokenization that reconstructs the graph data (nodes and the node pairs, or edges) and theoreticaly proved that it is more expressive than GNNs and many Graph Transformers.
-  Through experiments across datasets we showed that it generalises better than many higher-order Graph Transformers and GNNs
-  and show that it is useful for out of domain or distribution downstream tasks (a.k.a. for real life problems).
-  One caveat is, though, that it performs by doing a triangular attention that can be expensive for big-sized graphs. <br>
-  During my bachelor study I was working with Andreas Bär in computer vision for autonomous driving. One of the crucial things to care for in AD is how the performance of a vision model, e.g., semantic segmentation, object detection, object tracking, depth estimation, etc., can be tracked or quantised or estimated.
-  Semantic segmentation, for instance, assigns each pixel on a camera a class and generates the user or planner a segmentation mask. A group of pixels can be classified as pedestrian, others as cars and so on.
-  Quantising and estimating the performance of the segmentation model, i.e., how good is the prediction quality in each given time?, would be a good start.
-  In Andreas Bär's work, it extends the prediction head of segmentation model with a reconstruction head that reconstructs the input image.
-  It works by training only to reconstruct the image given the representation of the input image that was only trained for segmentation and then to assume a correlation between the segmentation and the reconstruction
-  since both share a representation module or encoder. So a bad representation should mean a bad segmentation, formulated as a regression problem, and since we can compute the quality of the reconstructed image (e.g., PSNR, SSIM), we could estimate the segmentation performance.
-  So the trained model is calibrated on the validation dataset, i.e., the PSNR and the Mean Intersection over Union (mIoU) to get the regression parameters and apply these parameters on unseen data in online mode.
-  Basically, estimating the mIoU using the PSNR.
-  What about on object detection? The setup above works because the assumption holds, i.e., high correlation between the two predictions. I extended the framework to object detection model to estimate the Mean Average Precision (mAP) using the PSNR.
-  We observed a low correlation between the two and sure enough the estimation was way off. So we take a step back focus on other things.
-  So, mIoU(PSNR) works given the assumption. Naturally, it makes sense to try to improve on the correlation, because high correlation -> better estimate.
-  Initially, the reconstruction module was initialised randomly. Here we initialised it using the weights of the segmentation head. We can control how much the transfer is so we can see a gradient.
-  Further, we add the segmentation exposure to the reconstruction module by doing feature fusion on different prediction step. Also here we can control how much fusion is done.
-  The work (CVPR Workshop 2023) shows that the estimate gets better the more exposure, either by parameter initialisation or feature fusion or both, the reconstruction module get, which again confirmed our hypothesis and aligned with our assumption.
-  <h2>Initial</h2>
-  My interest in the field rose when I was active as a working student in the automobile industry, specifically at IAV, for over few years.
-  During that time I had the opportunity to work in a engaging team, where I learned a lot about the on-board diagnostic systems on vehicles 
-  by analysing the measurement data picked up by all kinds of sensors. My task in the team was to maintain the codebase that automises the
-  evaluation and the analysis depending on the requirements and to further develop the functions for visualisation.<br><br>
-  Sometime during the pandemic I was assigned to help another team in setting up a pipeline to perform an abration analysis of water and oil pumps
-  using measurement data, such as vibration, temperature, bear rings, etc. That was where I got to dive deep into the tool used for the project 
-  that centers around Python and its dependencies such as Numpy, SciPy, and Numpy. At the end of the initial project we made use of Scikit-learn
-  for building a regression model. Since then I've been fascinated with the topics and trying to facilitise my curiosity in the following projects at the campus.<b></b>
-
-  <h2>Learning curve</h2>
-    During and after my bachelor thesis I was working with <a
-    href="https://andrbaer.github.io/">Andreas Bär</a> under the supervision of <a
-    href="https://www.tu-braunschweig.de/ifn/institut/abt/sv/prof-dr-ing-tim-fingscheidt">Prof. Dr-Ing. Tim Fingscheidt</a>
-    in the Signal Processing and Machine Learning. In my bachelor thesis I investigated the possibility of extending the pre-built
-    framework to predict the performance of semantic segmentation. To be precise, I tried to extend the framework to object detection.
-    The model behind the framework consists of the segmentation model of encoder-decoder structure and an additional decoder that reconstructs the input.
-    In short, the model should makes use of the quality of the reconstructed image to predict using regression the quality of the produced segmentation map.
-    The challenge lies upon the fact that a typical object detection produces, I assume, different kind of representation
-    from a typical semantic segmentation. According to our observation a different approach from the vanilla ones is needed to accomplish this function transfer.
-    Instead, I decided to make an extension in the domain semantic segmentation, where I investigated the use of other metrics to evaluate the image quality, i.e. instead of
-    the classical peak-to-signal noise ratio I applied the structural similarity metrics such as SSIM and MS-SSIM which produces a better performance prediction accuracy.
-    By incorporating the structural similarity loss in the optimization not only the correlation of both tasks but also the prediction error can be improved. <br><br>
-
-    Upon completing my bachelor thesis in parallel I was helping Andreas on few projects such as exploring the ensemble models of object detection module
-    and semantic segmentation.<br><br>
-    Following that we were preparing for a submission on the Workshop on Autonomous Driving CVPR 2023. In our paper we improve the framework that
-    predicts the performance of semantic segmentation models. Specifically, we firstly made improvements by performing architectural changes in the model, more efficient
-    optimization methods. By applying a combination of these two the prediction error and the correlation are improved.<br><br>
-    
-    Secondly, we laid a foundation of which range the framework extendable is, since in the first paper
-    only one particular backbone, which is ResNet-18, was investigated. However, due to the developments in computing capability bigger and more complex architectures are
-    becoming ubiquitous. We studied the extendability on deeper models, from ResNet-50, ConvNeXt to Transformer-based architecture such as Swin Transformer. Furthermore,
-    we also studied the extendability on other segmentation head such as the state-of-the-art architecture DeepLabV3+. Our paper was accepted and we hope to 
-    contribute on making artificial intelligence safer.<br><br>
-
+  I'm a Machine Learning Engineer working on multimodal machine learning systems for document understanding, information extraction, and retrieval — from dataset and architecture choices through training and evaluation to reliable production deployments and efficient LLM inference.
+  I graduated from RWTH Aachen and TU Braunschweig, where I specialised in the intersection of computer vision, graph learning, and multimodal machine learning, contributing to three publications along the way.
 </p>
+
+<h2>Work</h2>
+<p>
+  Most recently, my master thesis studied Joint-Embedding Predictive Architectures (JEPA) for multimodal learning.
+  JEPA learns by predicting representations rather than reconstructing inputs, which — as our controlled study showed — requires careful alignment to work across modalities.
+  The resulting vision-language JEPA scores better on modality-specific, cross-modal, and multimodal tasks, and forms the basis of our publication at AACL-IJCNLP 2026.
+</p>
+<p>
+  Before that, I worked with Luis Müller at the Learning on Graphs group at RWTH Aachen, at the intersection of graph theory (expressivity) and machine learning (generalisation).
+  We studied Graph Transformers through the lens of a novel graph tokenisation, proved it strictly more expressive than GNNs and many Graph Transformers, and showed empirically that it generalises better across datasets and out-of-distribution downstream tasks — at the cost of triangular attention, which is expensive on large graphs (NeurIPS 2024).
+</p>
+<p>
+  During my bachelor's I worked with Andreas Bär (supervised by Prof. Tim Fingscheidt) on computer vision for automated driving, specifically estimating segmentation performance without ground truth.
+  The framework extends a segmentation model with an image-reconstruction head: because both share an encoder, reconstruction quality (PSNR, SSIM) correlates with segmentation quality (mIoU) and can be regressed online.
+  In my thesis I showed that structural similarity metrics beat PSNR for this, and in our follow-up paper (CVPR Workshop on Autonomous Driving, WACV 2023) we improved the correlation further by initialising the reconstruction head from segmentation weights and fusing features across prediction stages, and showed the framework extends from ResNet-18 to ConvNeXt, Swin Transformer, and DeepLabV3+.
+  A parallel negative result: the same idea does not carry over to object detection, where the required correlation between reconstruction quality and mAP simply does not hold.
+</p>
+<p>
+  My interest in the field started during several years as a working student at IAV in the automotive industry, analysing on-board diagnostic sensor data and maintaining the Python toolchain (NumPy, SciPy, scikit-learn) that automated the evaluation — including an abrasion-analysis pipeline for water and oil pumps that first pulled me into machine learning.
+</p>
+
 <h2>News</h2>
 <ul>
-  <li><b>October 2026</b>: Our paper <a href="https://aclanthology.org/2026.aacl-long.232">Latent Prediction Needs Alignment: A Controlled Study of Joint-Embedding Predictive Vision–Language Learning</a> is accepted for AACL-IJCNLP 2026.</li>
-  <li><b>September 2024</b>: Our paper <a href="https://github.com/luis-mueller/towards-principled-gts/tree/main">Towards Principled Graph Transformers</a> is accepted for NeurIPS 2024.</li>
-  <li><b>April 2023</b>: Our paper <a href="https://github.com/ifnspaml/PerfPredRecV2">PerfPredRecV2</a> is accepted for WACV CVPR 2023.</li>
-  <li><b>June 2023</b>: Our paper <a href="https://github.com/ifnspaml/PerfPredRecV2">PerfPredRecV2</a> is published for WACV CVPR 2023.</li>
+  <li><b>Oct 2026</b> — Our paper <a href="https://aclanthology.org/2026.aacl-long.232/">Latent Prediction Needs Alignment</a> accepted to <b>AACL-IJCNLP 2026</b>.</li>
+  <li><b>Sep 2024</b> — Our paper <a href="https://arxiv.org/abs/2401.10119">Towards Principled Graph Transformers</a> accepted to <b>NeurIPS 2024</b>.</li>
+  <li><b>Apr 2023</b> — Our paper <a href="https://openaccess.thecvf.com/content/CVPR2023W/WAD/html/Bar_Improvements_to_Image_Reconstruction-Based_Performance_Prediction_for_Semantic_Segmentation_in_CVPRW_2023_paper.html">PerfPredRecV2</a> accepted to the <b>CVPR 2023 Workshop on Autonomous Driving</b>.</li>
 </ul>
 
-<h2>Selected Publications</h2>
+<h2 id="selected-publications">Selected Publications</h2>
 
 <div class="paper-entry">
-    <!-- <a href="https://point2vec.ka.codes/" class="special-link"> -->
-      <p>
-        <img class="align-left teaser", src="https://ksmdnl.github.io/images/xjepa.png">
-        <b>Latent Prediction Needs Alignment: A Controlled Study of Joint-Embedding Predictive Vision-Language Learning</b>
-        </br>
-        Mohammad Kohankhaki, <u>Daniel Kusuma</u>*, Shirin Salehi, Carsten Kamp, Sigrid Brell-Cokcanm, Anke Schmeink
-        </br>
-        AACL-IJCNLP, 2026.
-        </br>
-        <a class="btn btn--research" href="https://ksmdnl.github.io/images/xjepa.png">
-          <span class="icon" style="margin-right: 0em;">
-            <i class="fab fa-github"></i>
-          </span>
-          <span>Source Code</span>
-        </a>
-        <a class="btn btn--research collapsible" id="collapse_point2vec">
-          <span class="icon" style="margin-right: 0em;">
-            <i class="fas fa-book"></i>
-          </span>
-          <span>BibTex</span>
-        </a>
-      </p>
-      <p>
-        <img class="align-left teaser", src="https://ksmdnl.github.io/images/triangular_att_2.png">
-        <b>Towards Principled Graph Transformer</b>
-        </br>
-        Luis Müller, <u>Daniel Kusuma</u>*, Christopher Morris
-        </br>
-        NeurIPS, 2024.
-        </br>
-        <a class="btn btn--research" href="https://ksmdnl.github.io/images/triangular_att_2.png">
-          <span class="icon" style="margin-right: 0em;">
-            <i class="fas fa-file-pdf"></i>
-          </span>
-          <span>Paper</span>
-        </a>
-        <a class="btn btn--research" href="https://ksmdnl.github.io/images/triangular_att_2.png">
-          <span class="icon" style="margin-right: 0em;">
-            <i class="fab fa-github"></i>
-          </span>
-          <span>Source Code</span>
-        </a>
-        <a class="btn btn--research collapsible" id="collapse_point2vec">
-          <span class="icon" style="margin-right: 0em;">
-            <i class="fas fa-book"></i>
-          </span>
-          <span>BibTex</span>
-        </a>
-      </p>
-      <p>
-        <img class="align-left teaser" src="https://ksmdnl.github.io/images/performance_prediction.png">
-        <b>Improvements to Image Reconstruction-Based Performance Prediction for Semantic Segmentation in Highly Automated Driving</b>
-        </br>
-        Andreas Bär, <u>Daniel Kusuma</u>*, Tim Fingscheidt
-        </br>
-        arXiv, 2023.
-        </br>
-        <a class="btn btn--research" href="https://openaccess.thecvf.com/content/CVPR2023W/WAD/html/Bar_Improvements_to_Image_Reconstruction-Based_Performance_Prediction_for_Semantic_Segmentation_in_CVPRW_2023_paper.html">
-          <span class="icon" style="margin-right: 0em;">
-            <i class="fas fa-file-pdf"></i>
-          </span>
-          <span>Paper</span>
-        </a>
-        <a class="btn btn--research" href="https://github.com/ifnspaml/PerfPredRecV2/">
-          <span class="icon" style="margin-right: 0em;">
-            <i class="fab fa-github"></i>
-          </span>
-          <span>Source Code</span>
-        </a>
-        <a class="btn btn--research collapsible" id="collapse_point2vec">
-          <span class="icon" style="margin-right: 0em;">
-            <i class="fas fa-book"></i>
-          </span>
-          <span>BibTex</span>
-        </a>
-      </p>
+  <img class="align-left paper-teaser" src="{{ base_path }}/images/xjepa.png" alt="XJEPA teaser figure">
+  <p>
+    <b>Latent Prediction Needs Alignment: A Controlled Study of Joint-Embedding Predictive Vision–Language Learning</b><br>
+    Mohammad Kohankhaki, <u>Daniel Kusuma</u>*, Shirin Salehi, Carsten Kamp, Sigrid Brell-Cokcan, Anke Schmeink<br>
+    <i>AACL-IJCNLP 2026</i>
+  </p>
+  <p>
+    <a class="btn btn--research" href="https://aclanthology.org/2026.aacl-long.232/">
+      <span class="icon"><i class="fas fa-file-pdf"></i></span>
+      <span>Paper</span>
     </a>
-    <div id="content_point2vec" class="collapsible-content">
-      <pre class="p-bibtex">
-  {% raw %}
-  @InProceedings{Baer2023,
-    author    = {Andreas Bär and Daniel Kusuma and Tim Fingscheidt},
-    booktitle = {Proc. of CVPR - Workshops},
+    <a class="btn btn--research collapsible" id="collapse_xjepa">
+      <span class="icon"><i class="fas fa-book"></i></span>
+      <span>BibTeX</span>
+    </a>
+  </p>
+  <div id="content_xjepa" class="collapsible-content">
+    <pre class="p-bibtex">{% raw %}@inproceedings{kohankhaki-etal-2026-latent,
+    title     = "Latent Prediction Needs Alignment: A Controlled Study of
+                 Joint-Embedding Predictive Vision--Language Learning",
+    author    = "Kohankhaki, Mohammad and Kusuma, Daniel and
+                 Salehi, Shirin and Kamp, Carsten and
+                 Brell-Cokcan, Sigrid and Schmeink, Anke",
+    booktitle = "Proceedings of the 15th International Joint Conference on
+                 Natural Language Processing and the 5th Conference of the
+                 Asia-Pacific Chapter of the Association for Computational
+                 Linguistics (Volume 1: Long Papers)",
+    month     = nov,
+    year      = "2026",
+    address   = "Hengqin, China",
+    publisher = "Association for Computational Linguistics",
+    url       = "https://aclanthology.org/2026.aacl-long.232/",
+    doi       = "10.18653/2026.aacl-long.232",
+    pages     = "5210--5222"
+}{% endraw %}</pre>
+  </div>
+</div>
+
+<div class="paper-entry">
+  <img class="align-left paper-teaser" src="{{ base_path }}/images/triangular_att_2.png" alt="Triangular attention figure from the Graph Transformers paper">
+  <p>
+    <b>Towards Principled Graph Transformers</b><br>
+    Luis Müller, <u>Daniel Kusuma</u>*, Christopher Morris<br>
+    <i>NeurIPS 2024</i>
+  </p>
+  <p>
+    <a class="btn btn--research" href="https://arxiv.org/abs/2401.10119">
+      <span class="icon"><i class="fas fa-file-pdf"></i></span>
+      <span>Paper</span>
+    </a>
+    <a class="btn btn--research" href="https://github.com/luis-mueller/towards-principled-gts">
+      <span class="icon"><i class="fab fa-github"></i></span>
+      <span>Source Code</span>
+    </a>
+    <a class="btn btn--research collapsible" id="collapse_gts">
+      <span class="icon"><i class="fas fa-book"></i></span>
+      <span>BibTeX</span>
+    </a>
+  </p>
+  <div id="content_gts" class="collapsible-content">
+    <pre class="p-bibtex">{% raw %}@inproceedings{mueller2024towards,
+    title     = {Towards Principled Graph Transformers},
+    author    = {Luis M\"uller and Daniel Kusuma and Christopher Morris},
+    booktitle = {Advances in Neural Information Processing Systems},
+    year      = {2024}
+}{% endraw %}</pre>
+  </div>
+</div>
+
+<div class="paper-entry">
+  <img class="align-left paper-teaser" src="{{ base_path }}/images/performance_prediction.png" alt="Performance prediction framework figure">
+  <p>
+    <b>Improvements to Image Reconstruction-Based Performance Prediction for Semantic Segmentation in Highly Automated Driving</b><br>
+    Andreas Bär, <u>Daniel Kusuma</u>*, Tim Fingscheidt<br>
+    <i>CVPR Workshops (WAD), 2023</i>
+  </p>
+  <p>
+    <a class="btn btn--research" href="https://openaccess.thecvf.com/content/CVPR2023W/WAD/html/Bar_Improvements_to_Image_Reconstruction-Based_Performance_Prediction_for_Semantic_Segmentation_in_CVPRW_2023_paper.html">
+      <span class="icon"><i class="fas fa-file-pdf"></i></span>
+      <span>Paper</span>
+    </a>
+    <a class="btn btn--research" href="https://github.com/ifnspaml/PerfPredRecV2/">
+      <span class="icon"><i class="fab fa-github"></i></span>
+      <span>Source Code</span>
+    </a>
+    <a class="btn btn--research collapsible" id="collapse_perfpred">
+      <span class="icon"><i class="fas fa-book"></i></span>
+      <span>BibTeX</span>
+    </a>
+  </p>
+  <div id="content_perfpred" class="collapsible-content">
+    <pre class="p-bibtex">{% raw %}@InProceedings{Baer2023,
+    author    = {Andreas B\"ar and Daniel Kusuma and Tim Fingscheidt},
+    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},
     title     = {{Improvements to Image Reconstruction-Based Performance Prediction for Semantic Segmentation in Highly Automated Driving}},
     year      = {2023},
-    address   = {Vancouver, BC, Canada}
+    address   = {Vancouver, BC, Canada},
     month     = jun,
-    pages     = {219--229},
-  }
-  {% endraw %}
-      </pre>
-    </div>
+    pages     = {219--229}
+}{% endraw %}</pre>
   </div>
+</div>
 
 <script>
-  var coll = document.getElementsByClassName("collapsible");
-  var i;
-
-  for (i = 0; i < coll.length; i++) {
-    coll[i].addEventListener("click", function () {
-      id = this.id;
-      var content = document.getElementById(id.replace("collapse", "content"));
-      if (content.style.maxHeight) {
-        content.style.maxHeight = null;
-      } else {
-        content.style.maxHeight = content.scrollHeight + "px";
-      }
+  document.querySelectorAll(".collapsible").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var content = document.getElementById(this.id.replace("collapse", "content"));
+      if (!content) return;
+      content.style.maxHeight = content.style.maxHeight ? null : content.scrollHeight + "px";
     });
-  }
+  });
 </script>
